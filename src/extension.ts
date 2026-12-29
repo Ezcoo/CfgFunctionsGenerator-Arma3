@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import * as fastglob from 'fast-glob';
 import uripath from 'file-uri-to-path';
-import path, { sep } from 'path';
+import path from 'path';
 import fs, { readFileSync } from 'fs';
 
 export function activate(context: vscode.ExtensionContext) {
@@ -294,10 +294,6 @@ function getOptions(outputChannel: vscode.OutputChannel, muteChannel: boolean) {
 		pboPrefix= vscode.workspace.getConfiguration().get('pboPrefix') ?? '';
 	}
 
-	if (pboPrefix !== "") {
-		pboPrefix = pboPrefix + path.sep; 
-	}
-
 	if (!allowRemoteExecDefined) {
 		allowRemoteExec = vscode.workspace.getConfiguration().get('allowRemoteExec') ?? false;
 	}
@@ -410,7 +406,9 @@ function formatFunctionClass(sqfFileURI: vscode.Uri, outputChannel: vscode.Outpu
 
 			functionName = cleanUnderscores(functionName);
 
-			functionPath = pboPrefix + functionDirPath + path.sep + sqfFilename;
+			// Arma 3 expects backslashes in CfgFunctions.hpp on every platform
+			// The benefit of using path.win32.join() is that it handles e.g. redundant separators automatically and is more fault tolerant
+			functionPath = path.win32.join(pboPrefix, functionDirPath, sqfFilename);
 
 			if (depth > 2) {
 				let functionDirPathSplitReversed = functionDirPathSplit.reverse();
