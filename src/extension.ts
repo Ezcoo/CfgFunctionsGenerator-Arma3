@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import * as fastglob from 'fast-glob';
 import uripath from 'file-uri-to-path';
-import path, { sep } from 'path';
+import path from 'path';
 import fs, { readFileSync } from 'fs';
 
 export function activate(context: vscode.ExtensionContext) {
